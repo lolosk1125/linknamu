@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --foreground: #3a2c24;
   /* 아이보리 → 샴페인 → 로즈베이지: 채도를 낮춘 따뜻한 톤 + 위쪽에서 비치는 은은한 빛 */
   --background: radial-gradient(
@@ -13,17 +14,17 @@
     linear-gradient(180deg, #fbf7f1 0%, #f4eadf 45%, #ead8c9 100%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground: #f3eae2;
-    /* 깊은 에스프레소 톤 + 위쪽의 희미한 샴페인 빛 */
-    --background: radial-gradient(
-        120% 70% at 50% 0%,
-        rgba(214, 180, 150, 0.12) 0%,
-        rgba(214, 180, 150, 0) 60%
-      ),
-      linear-gradient(180deg, #1a1512 0%, #1f1814 55%, #261c17 100%);
-  }
+/* 다크 테마: 기기의 다크모드 설정으로는 켜지지 않음. <html class="dark">일 때만 적용 */
+:root.dark {
+  color-scheme: dark;
+  --foreground: #f3eae2;
+  /* 깊은 에스프레소 톤 + 위쪽의 희미한 샴페인 빛 */
+  --background: radial-gradient(
+      120% 70% at 50% 0%,
+      rgba(214, 180, 150, 0.12) 0%,
+      rgba(214, 180, 150, 0) 60%
+    ),
+    linear-gradient(180deg, #1a1512 0%, #1f1814 55%, #261c17 100%);
 }
 
 body {
