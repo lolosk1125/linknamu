@@ -23,13 +23,21 @@ function getClientPromise(): Promise<MongoClient> {
   return globalForMongo.mongoClientPromise;
 }
 
-export type ClickDoc = {
-  _id: string; // 링크 id
+// 날짜별 클릭 수. 하루(한국 시간 기준)마다 링크당 문서 하나.
+export type DailyClickDoc = {
+  _id: string; // "2026-12-30:github" 형식 (날짜:링크 id)
+  date: string; // "2026-12-30"
+  linkId: string;
   count: number;
 };
 
-export async function getClicksCollection() {
+export async function getDailyClicksCollection() {
   const client = await getClientPromise();
   // 데이터베이스 이름은 MONGODB_URI 끝의 경로(/linknamu)를 사용합니다.
-  return client.db().collection<ClickDoc>("clicks");
+  return client.db().collection<DailyClickDoc>("daily_clicks");
+}
+
+// 오늘 날짜(한국 시간, YYYY-MM-DD). 밤 12시가 지나면 날짜가 바뀌어 클릭 수가 0부터 다시 시작됩니다.
+export function todayKST(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
 }
