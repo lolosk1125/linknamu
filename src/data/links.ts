@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaGithub, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SiNaver } from "react-icons/si";
 
 export type LinkItem = {
@@ -13,6 +13,14 @@ export type LinkItem = {
 };
 
 export const links: LinkItem[] = [
+  {
+    id: "linkedin",
+    title: "LinkedIn",
+    icon: FaLinkedin,
+    iconColor: "text-[#0A66C2]",
+    // TODO: 내 LinkedIn 프로필 주소로 교체
+    url: "https://www.linkedin.com/",
+  },
   {
     id: "github",
     title: "GitHub",
