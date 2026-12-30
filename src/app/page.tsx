@@ -1,7 +1,5 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import Profile from "@/components/Profile";
-import { FaGithub, FaInstagram } from "react-icons/fa";
-import { SiNaver } from "react-icons/si";
 
 // 보여주기용 더미 값입니다. 실제 내용과 사진으로 나중에 교체하세요.
 const profile = {
@@ -9,27 +7,6 @@ const profile = {
   bio: "하이",
   imageSrc: "/profile.png.JPG",
 };
-
-const links = [
-  {
-    title: "GitHub",
-    icon: FaGithub,
-    iconColor: "text-[#181717] dark:text-white",
-    url: "https://github.com/lolosk1125",
-  },
-  {
-    title: "Instagram",
-    icon: FaInstagram,
-    iconColor: "text-[#E4405F]",
-    url: "https://www.instagram.com/sminwavy/",
-  },
-  {
-    title: "Blog",
-    icon: SiNaver,
-    iconColor: "text-[#03C75A]",
-    url: "https://blog.naver.com/lolok1125",
-  },
-];
 
 export default function Home() {
   return (
@@ -43,13 +20,7 @@ export default function Home() {
 
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-7 pb-16 pt-20 sm:px-8 sm:pt-28">
         <Profile {...profile} />
-        <ul className="mt-12 flex flex-col gap-4 sm:gap-5">
-          {links.map((link) => (
-            <li key={link.title}>
-              <LinkCard {...link} />
-            </li>
-          ))}
-        </ul>
+        <LinkList />
       </main>
     </>
   );
